@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%230c0707'/%3E%3Crect x='4' y='4' width='56' height='56' rx='6' fill='none' stroke='%23a32a21' stroke-width='2.5'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Times New Roman,Georgia,serif' font-size='32' font-weight='bold' fill='%23ddd3c1'%3EE%3C/text%3E%3C/svg%3E"
+    />
+    <title>EKON — Economic Kinetics of Nations</title>
+    <meta name="description" content="国家经济动力学：坐到央行的牌桌前，用政策牌稳住物价、银行与产出。Economic Kinetics of Nations, a card game about monetary crises." />
+    <meta name="theme-color" content="#060304" />
+    <meta name="color-scheme" content="dark" />
+    <style>html,body{margin:0;background:#060304}</style>
+  </head>
+  <body style="overflow:hidden">
+    <iframe title="EKON" src="./desk.html" allow="autoplay; fullscreen"
+      style="position:absolute;top:50%;left:50%;border:0;display:block"></iframe>
+    <script>
+      // A stable landscape viewport keeps browser hit testing, WebGL picking and dialogs in one coordinate space.
+      const desk = document.querySelector('iframe');
+      function fitTable() {
+        const portrait = innerHeight > innerWidth;
+        const w = Math.max(innerWidth,innerHeight);
+        const h = Math.min(innerWidth,innerHeight);
+        if (!h) return;
+        const scale = Math.min(1,w/1050,h/540);
+        desk.width = Math.floor(w/scale);
+        desk.height = Math.floor(Math.min(h,w/1.66)/scale);
+        desk.style.transform = 'translate(-50%,-50%) rotate(' + (portrait ? 90 : 0) + 'deg) scale(' + scale + ')';
+      }
+      fitTable();
+      window.addEventListener('resize',fitTable);
+    </script>
+  </body>
+</html>

@@ -8,11 +8,13 @@
 *.pem
 *.key
 
-# Node dependencies & compiled build outputs (rebuild via: cd game && npm install && npm run build)
+# Node dependencies & compiled build outputs (rebuild via: cd 游戏设计/game && npm install && npm run build)
 node_modules/
 game/node_modules/
+游戏设计/game/node_modules/
 dist/
 game/dist/
+游戏设计/game/dist/
 
 # Python caches
 __pycache__/
@@ -26,9 +28,14 @@ __pycache__/
 _backup_original_models/
 release/
 描述/
-游戏性设计/_v33_missing_card_art_prompts.json
-游戏性设计/视觉审核稿_Round2/
-游戏性设计/视觉审核稿_V3/
-游戏性设计/视觉效果图/
-游戏性设计/视觉审核稿_V4/V4_敌方危机数值雕像_三视图.jpg
-游戏性设计/视觉审核稿_V4/V4.1_敌方危机数值雕像_对调三视图.jpg
+游戏设计/游戏性设计/_v33_missing_card_art_prompts.json
+游戏设计/游戏性设计/视觉审核稿_Round2/
+游戏设计/游戏性设计/视觉审核稿_V3/
+游戏设计/游戏性设计/视觉效果图/
+游戏设计/游戏性设计/视觉审核稿_V4/V4_敌方危机数值雕像_三视图.jpg
+游戏设计/游戏性设计/视觉审核稿_V4/V4.1_敌方危机数值雕像_对调三视图.jpg
+
+# Local temporary scratch folders & uncompressed audio previews
+tmp/
+游戏设计/game/bgm_brigador_preview/
+游戏设计/游戏性设计/视觉审核稿_V6/V6.0_手牌碎纸机_三视图设计.jpg

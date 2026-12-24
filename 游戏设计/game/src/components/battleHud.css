@@ -1,0 +1,276 @@
+/*
+ * In-game interface: black enamel, bone ink, dot-matrix figures.
+ * Everything is scoped to .hud-* so the home, entry and country screens keep their own look.
+ */
+@font-face {
+  font-family: 'EKON Dot';
+  src: url('/assets/fonts/ekon-dot.woff2') format('woff2');
+  font-display: swap;
+}
+
+:root {
+  --hud-ink: #0c0909;
+  --hud-panel: rgba(13, 9, 9, 0.9);
+  --hud-line: #4a3a37;
+  --hud-bone: #ddd3c1;
+  --hud-dim: #a3958a;
+  --hud-red: #a32a21;
+  --hud-hot: #f0594a;
+  --hud-amber: #dd9a45;
+  --hud-green: #9cbb6a;
+  --hud-font: 'EKON Dot', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', 'Heiti SC', sans-serif;
+  /* Anything longer than a label: the dot matrix has capitals only */
+  --hud-text: 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', 'Heiti SC', 'Helvetica Neue', Arial, sans-serif;
+  /* One notch of missing pixels at each corner */
+  --hud-notch: polygon(
+    0 4px, 2px 4px, 2px 2px, 4px 2px, 4px 0,
+    calc(100% - 4px) 0, calc(100% - 4px) 2px, calc(100% - 2px) 2px, calc(100% - 2px) 4px, 100% 4px,
+    100% calc(100% - 4px), calc(100% - 2px) calc(100% - 4px), calc(100% - 2px) calc(100% - 2px), calc(100% - 4px) calc(100% - 2px), calc(100% - 4px) 100%,
+    4px 100%, 4px calc(100% - 2px), 2px calc(100% - 2px), 2px calc(100% - 4px), 0 calc(100% - 4px)
+  );
+}
+
+.hud-ui {
+  font-family: var(--hud-font);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--hud-bone);
+}
+.hud-ui .font-num,
+.hud-ui .font-songti,
+.hud-ui .font-times { font-family: var(--hud-font); }
+.hud-ui p, .hud-ui p.font-songti, .hud-ui .font-kaiti { font-family: var(--hud-text); }
+
+.hud-panel {
+  pointer-events: auto;
+  background:
+    repeating-linear-gradient(0deg, rgba(255, 240, 225, 0.028) 0 1px, transparent 1px 3px),
+    var(--hud-panel);
+  box-shadow: inset 0 0 0 1px var(--hud-line);
+  clip-path: var(--hud-notch);
+}
+
+.hud-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.hud-ui button::after { display: none; }
+.hud-ui button:focus-visible { outline: 2px solid var(--hud-amber); outline-offset: 2px; }
+
+/*
+ * ---- over the table ----
+ * No boxes: ink with a dark outline, so that whatever is behind it stays part of the picture.
+ */
+.hud-vitals, .hud-menu, .hud-skip, .hud-back, .hud-hint, .hud-label, .hud-typed {
+  text-shadow: 0 0 2px #000, 0 0 3px #000, 0 1px 3px #000, 0 2px 12px rgba(0, 0, 0, 0.9);
+}
+
+.hud-root { transition: opacity 380ms ease-out; }
+.hud-root[data-away] { opacity: 0; transition: none; }
+
+/* ---- the three indicators ---- */
+.hud-vitals {
+  position: fixed;
+  left: clamp(14px, 1.8vw, 30px);
+  bottom: clamp(12px, 2vh, 24px);
+  min-width: clamp(116px, 9.4vw, 156px);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(6px, 1.15vh, 12px);
+}
+.hud-vital-figure { display: flex; align-items: center; gap: 9px; }
+.hud-vital-figure strong { min-width: 1.24em; font-size: clamp(30px, 4.9vh, 46px); font-weight: 400; line-height: 0.94; }
+.hud-vital-label { display: flex; flex-direction: column; gap: 2px; line-height: 1; white-space: nowrap; }
+.hud-vital-label > span { display: flex; align-items: baseline; gap: 8px; }
+.hud-vital-label b { font-size: 16px; font-weight: 400; letter-spacing: 0.04em; color: var(--hud-bone); }
+.hud-vital-label small { font-family: var(--hud-text); font-size: 12px; font-weight: 600; color: #a99c8d; }
+.hud-vital-drop { font-size: 17px; color: #d3645a; }
+.hud-vital-drop[data-cost] { color: #ff5a48; }
+.hud-vital-bar { position: relative; height: 3px; margin-top: 3px; background: rgba(0, 0, 0, 0.62); box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.45); }
+.hud-vital-bar > span { position: absolute; inset: 0 auto 0 0; transition: width 420ms ease-out, left 420ms ease-out; }
+.hud-vital-bar > [data-loss] { background: #ff3b28; }
+.hud-vital[data-low] strong { animation: hudLow 0.9s steps(2, jump-none) infinite; }
+@keyframes hudLow { from { opacity: 0.55; } to { opacity: 1; } }
+.hud-wards { display: flex; flex-direction: column; gap: 2px; font-size: 13px; color: #a9d0e8; }
+
+/* ---- one key for everything that is not the game ---- */
+.hud-menu {
+  pointer-events: auto;
+  position: fixed;
+  top: 14px;
+  right: 16px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  color: var(--hud-bone);
+  opacity: 0.42;
+  cursor: pointer;
+  transition: opacity 140ms;
+}
+.hud-menu svg { width: 24px; height: 24px; filter: drop-shadow(0 0 2px #000) drop-shadow(0 1px 3px #000); }
+.hud-menu:hover, .hud-menu:focus-visible { opacity: 1; }
+
+.hud-skip {
+  pointer-events: auto;
+  position: fixed;
+  right: clamp(14px, 1.8vw, 30px);
+  bottom: clamp(14px, 2.4vh, 28px);
+  z-index: 36;
+  padding: 6px 4px;
+  font-size: 14px;
+  color: #b7aa9b;
+  opacity: 0.7;
+  cursor: pointer;
+}
+.hud-skip:hover { opacity: 1; }
+.hud-ui kbd { font-family: var(--hud-font); font-size: 0.86em; color: var(--hud-amber); }
+
+/* ---- plain words ---- */
+.hud-hint { position: fixed; top: clamp(16px, 4vh, 40px); left: 50%; translate: -50% 0; width: max-content; max-width: 88vw; text-align: center; }
+.hud-ui.hud-hint p { font-family: var(--hud-font); font-size: 20px; }
+.hud-back {
+  pointer-events: auto;
+  cursor: pointer;
+  position: fixed;
+  right: clamp(14px, 1.8vw, 30px);
+  bottom: clamp(14px, 2.4vh, 28px);
+  z-index: 36;
+  padding: 6px 4px;
+  font-size: 14px;
+  color: #cfc3b3;
+  outline: none;
+}
+
+.hud-label { position: fixed; top: 0; left: 0; z-index: 34; max-width: 340px; opacity: 0; transition: opacity 90ms; will-change: transform; }
+.hud-label[data-shown] { opacity: 1; }
+.hud-label strong { display: block; font-size: 17px; font-weight: 700; }
+.hud-label span { display: block; margin-top: 2px; font-family: var(--hud-text); font-size: 13.5px; font-weight: 600; line-height: 1.4; color: #c5b8a6; }
+.hud-label [data-tone='red'] strong, .hud-label [data-tone='red'] span { color: #ff8b7b; }
+
+.hud-typed { pointer-events: none; transition: opacity 400ms; }
+.hud-typed[data-leaving] { opacity: 0; }
+.hud-ui.hud-typed p { font-family: var(--hud-font); font-size: 19px; line-height: 1.45; letter-spacing: 0.06em; white-space: pre; }
+.hud-ui.hud-typed p[data-line='0'] { font-size: 27px; }
+.hud-typed i { display: inline-block; width: 0.5em; height: 0.92em; margin-left: 0.12em; vertical-align: -0.08em; background: var(--hud-bone); }
+.hud-turn-caption { position: fixed; left: clamp(14px, 1.8vw, 30px); top: clamp(16px, 4vh, 40px); }
+
+/* ---- the same controls as buttons: for Tab, for screen readers, and for machines without WebGL ---- */
+.hud-access {
+  pointer-events: auto;
+  position: fixed;
+  right: 12px;
+  bottom: 12px;
+  z-index: 31;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+  max-width: min(860px, calc(100vw - 24px));
+  padding: 8px 10px;
+  background: var(--hud-panel);
+  box-shadow: inset 0 0 0 1px var(--hud-line);
+}
+.hud-access-group { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 6px; }
+.hud-access-text { padding: 0 6px; color: var(--hud-dim); }
+.hud-access svg { width: 16px; height: 16px; flex: none; }
+.hud-access button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 0 12px;
+  white-space: nowrap;
+  color: var(--hud-bone);
+  background: #2a1e1c;
+  cursor: pointer;
+}
+.hud-access button:hover:not(:disabled) { background: #46302b; }
+.hud-access button:disabled { opacity: 0.45; cursor: default; }
+.hud-access button[aria-pressed='true'] { background: var(--hud-bone); color: var(--hud-ink); }
+.hud-access button.hud-access-settle { min-width: 96px; font-size: 16px; color: #fff1e4; background: var(--hud-red); }
+/* The flat table says these itself, and has no cameras; one row then fits under its hand of cards */
+.hud-access[data-flat] { bottom: 6px; }
+.hud-root:has(.hud-access[data-flat]) :is(.hud-skip, .hud-back) { bottom: 66px; }
+.hud-access[data-flat] > .hud-access-text,
+.hud-access[data-flat] :is([data-testid='hud-next-wave'], [data-testid='btn-toggle-camera']) { display: none; }
+/* On the table itself they are not to be seen: they would lie over the cards */
+.hud-access:not([data-flat]):not(:focus-within) { right: 0; bottom: 0; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); }
+.hud-tap { display: none; }
+@media (pointer: coarse) {
+  .hud-tap { display: block; }
+  /* There is no right button and no Esc to name */
+  :is(.hud-back, .hud-skip) kbd { display: none; }
+  .hud-label { display: none; }
+  .hud-label:has([data-tone='red']) { display: block; }
+}
+
+/* ---- pause: one more sheet comes down on a cord, and the room behind it goes dark ---- */
+.pause-menu[hidden] { display: none; }
+.pause-menu {
+  position: fixed;
+  inset: 0;
+  z-index: 55;
+  background: linear-gradient(90deg, rgba(5, 3, 3, 0.9) 0%, rgba(5, 3, 3, 0.76) 42%, rgba(5, 3, 3, 0.56) 100%);
+  outline: none;
+  user-select: none;
+  animation: pauseIn 130ms ease-out both;
+}
+@keyframes pauseIn { from { opacity: 0; } }
+.pause-menu[data-leaving] { pointer-events: none; animation: pauseOut 90ms linear 80ms both; }
+.pause-menu[data-leaving] > .pause-sheet { animation: pulledUp 170ms cubic-bezier(0.6, 0, 1, 0.7) both; }
+@keyframes pauseOut { to { opacity: 0; } }
+@keyframes pulledUp { to { transform: translateY(calc(var(--u) * -90)); } }
+[data-reduced-motion='true'] .pause-menu { animation: none; }
+.pause-sheet { left: calc(var(--u) * 9); top: 50%; margin-top: calc(var(--u) * -30); animation-duration: 900ms; }
+.pause-words { font-size: calc(var(--u) * 2.75); font-weight: 600; line-height: 1.15; }
+.pause-words > .print-ink { display: flex; flex-direction: column; padding: calc(var(--u) * 5.4) calc(var(--u) * 5) calc(var(--u) * 4.6); }
+.pause-words h2 { font-size: calc(var(--u) * 5); font-weight: 900; letter-spacing: 0.16em; }
+.pause-words:lang(en) h2 { letter-spacing: 0.02em; }
+.pause-words p { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1em; margin-top: 0.7em; padding-bottom: 0.45em; font-size: 0.74em; line-height: 1.3; white-space: nowrap; border-bottom: calc(var(--u) * 0.6) double; }
+.pause-words nav { flex: 1; display: flex; flex-direction: column; margin-top: 0.1em; }
+.pause-words nav button {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1em;
+  text-align: left;
+  cursor: pointer;
+  outline: none;
+}
+.pause-words nav button + button { border-top: calc(var(--u) * 0.13) dotted; }
+.pause-words nav button > span { position: relative; margin-left: -0.7em; padding: 0.2em 0.7em; }
+.pause-words nav :is(em, kbd) { font-family: var(--typed); font-size: 0.88em; font-weight: 700; font-style: normal; }
+/* The line that the pencil is on */
+.pause-words nav .red-ring { visibility: hidden; }
+.pause-words nav button:focus > span { color: var(--print-red); }
+.pause-words nav button:focus .red-ring { visibility: visible; }
+.pause-words nav button[data-confirming] > span { color: #a8160c; }
+
+/* In a window about as high as it is wide, the cards need the lower corner */
+@media (max-aspect-ratio: 5/4) {
+  .hud-vitals { top: clamp(12px, 2vh, 24px); bottom: auto; }
+  .hud-turn-caption { top: calc(24vh + 16px); }
+}
+
+@media (max-width: 700px), (max-height: 560px) {
+  .hud-vitals { gap: 5px; }
+  .hud-vital-figure strong { font-size: 27px; }
+  .hud-vital-drop { font-size: 16px; }
+}
+
+
+.paper-word { padding: 0.2em 0.35em; font-family: var(--print); font-size: 15px; font-weight: 700; line-height: 1.2; white-space: nowrap; color: #8b1a12; text-decoration: underline 1.5px transparent; text-underline-offset: 0.3em; }
+.paper-word:is(:hover, :focus-visible) { text-decoration-color: currentColor; }
+.hud-notice { font-size: 13px; color: #ffc3b8; box-shadow: inset 0 0 0 2px var(--hud-red); }
+
+.flat-overflow { animation: hand-overflow 0.95s ease-in both; }
+@keyframes hand-overflow {
+  0% { transform: translate(-40vw, -45vh) rotate(-18deg); opacity: 0; }
+  32%, 60% { transform: translate(0, 0); opacity: 1; }
+  37%, 47%, 57% { transform: translateX(5px) rotate(4deg); }
+  42%, 52% { transform: translateX(-5px) rotate(-4deg); }
+  100% { transform: translateY(35vh) rotate(20deg); opacity: 0; }
+}
+

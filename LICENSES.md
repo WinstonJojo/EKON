@@ -27,6 +27,7 @@ All 19 non-BGM `.wav` files (`ambient_warroom.wav`, 10 `sfx_*.wav` Foley effects
    - **Source URL**: <https://upload.wikimedia.org/wikipedia/commons/5/55/WWS_Heidelbergplatenpress.ogg>
    - **License**: Creative Commons Attribution 4.0 International (<https://creativecommons.org/licenses/by/4.0/>)
    - **Modifications**: Trimmed, layered with CC0 paper/foley recordings, and mastered to 44.1 kHz 16-bit PCM WAV for in-game printing-press policy audio.
+   - **Also contained in**: sounds in `assets/audio/fx/`, the score in `assets/audio/music/` and the soundtrack of `assets/film/opening.*`, into which pieces of this recording are cut, slowed down, filtered and mixed.
 
 2. **Public Domain (Historical Broadcast & Foley Recordings)**
    - **File**: `assets/audio/theme_radio_speech.wav` — Source: `1941_Roosevelt_speech_pearlharbor_p1.ogg` (U.S. Government / Franklin D. Roosevelt historical radio address, via Wikimedia Commons, <https://upload.wikimedia.org/wikipedia/commons/4/46/1941_Roosevelt_speech_pearlharbor_p1.ogg>).
@@ -44,7 +45,7 @@ All 19 non-BGM `.wav` files (`ambient_warroom.wav`, 10 `sfx_*.wav` Foley effects
 
 Full technical attribution is documented in [`assets/models/ATTRIBUTION.md`](./assets/models/ATTRIBUTION.md).
 
-- **Files**: `assets/models/enemy_hand_left.glb`, `assets/models/enemy_hand_right.glb`
+- **Files**: `assets/models/enemy_hand_left.glb`, `assets/models/enemy_hand_right.glb`, and `assets/models/banker_hand_left.glb`, `assets/models/banker_hand_right.glb`, the same meshes thickened into gloves
 - **Project**: Immersive Web Working Group — `webxr-input-profiles` (`@webxr-input-profiles/assets@1.0.20`, `generic-hand` profile)
 - **Repository**: <https://github.com/immersive-web/webxr-input-profiles>
 - **License**: **MIT License** — Copyright (c) 2019 Amazon (<https://github.com/immersive-web/webxr-input-profiles/blob/main/packages/assets/LICENSE.md>)

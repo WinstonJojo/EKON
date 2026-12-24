@@ -1,0 +1,35 @@
+/* One leaf of the manual on a cord beside the table */
+.leaf { position: fixed; z-index: 40; top: 50%; right: calc(var(--u) * 2.6); margin-top: calc(var(--u) * -36); user-select: none; }
+.leaf[data-side='left'] { left: calc(var(--u) * 2.6); right: auto; }
+.leaf-words { font-size: calc(var(--u) * 2.5); font-weight: 600; line-height: 1.6; }
+.leaf-words > .print-ink { display: flex; flex-direction: column; padding: calc(var(--u) * 5.8) calc(var(--u) * 5) calc(var(--u) * 4.2) calc(var(--u) * 4.8); }
+.leaf-head { display: flex; justify-content: space-between; padding-bottom: 0.3em; font-size: 0.92em; line-height: 1.2; border-bottom: calc(var(--u) * 0.6) double; }
+.leaf-text { flex: 1; min-height: 0; overflow-y: auto; pointer-events: auto; animation: leafTurn 160ms linear both; }
+@keyframes leafTurn { from { opacity: 0; } }
+.leaf-text h3 { margin: 0.6em 0 0.36em; font-size: 1.56em; font-weight: 900; line-height: 1.2; }
+.leaf-text p { text-align: justify; hyphens: auto; }
+.leaf-text ul, .leaf-text .leaf-tip { margin-top: 0.75em; padding-top: 0.65em; border-top: calc(var(--u) * 0.14) solid; }
+.leaf-text .leaf-tip { font-weight: 700; color: var(--print-red); }
+.leaf-text ul { display: grid; grid-template-columns: 1fr 1fr; gap: 0.1em 1em; }
+.leaf-text li { display: flex; align-items: center; gap: 0.5em; }
+.leaf-text li i { width: 0.95em; height: 0.95em; border-radius: 50%; box-shadow: 0 0 0 calc(var(--u) * 0.14) var(--print-ink); filter: saturate(1.1) brightness(0.92); }
+.leaf-words nav { display: flex; align-items: center; gap: 0.7em; margin: 0 -0.35em; }
+.leaf-words nav button { padding: 0.35em; font-weight: 700; line-height: 1.2; white-space: nowrap; text-decoration: underline 0.07em transparent; text-underline-offset: 0.3em; }
+.leaf-words nav kbd { font-family: var(--typed); font-size: 0.88em; }
+.leaf-words nav button:is(:hover, :focus-visible):not(:disabled) { color: var(--print-red); outline: none; text-decoration-color: currentColor; }
+.leaf-words nav button:disabled { opacity: 0.35; }
+.leaf-words nav [data-next] { position: relative; margin-left: auto; padding: 0.55em 1em; font-size: 1.08em; color: var(--print-red); }
+.leaf-words nav [data-next]:is(:hover, :focus-visible) { color: #a8160c !important; text-decoration: none; }
+.leaf-words:lang(en) { font-size: calc(var(--u) * 2.3); line-height: 1.42; }
+
+/* What the lesson asks for right now, on a slip of the same paper. On his right hang the reinforcements. */
+.training-tip { z-index: 18; left: calc(var(--u) * 3); top: calc(var(--u) * 22); pointer-events: none; }
+.training-words { font-size: calc(var(--u) * 2.35); font-weight: 600; line-height: 1.5; }
+.training-words > .print-ink { padding: calc(var(--u) * 3.4) calc(var(--u) * 3.4) 0; }
+.training-words b { display: block; margin-bottom: 0.3em; padding-bottom: 0.25em; font-size: 1.12em; font-weight: 900; line-height: 1.2; color: var(--print-red); border-bottom: calc(var(--u) * 0.16) solid; }
+.training-words:lang(en) { font-size: calc(var(--u) * 2.2); line-height: 1.38; }
+
+/* The manual before the first lesson: nothing of the table is to be seen yet. The report has room for its stamp. */
+.report-gap { height: calc(var(--u) * 14.5); }
+
+:root[data-reduced-motion='true'] .leaf-text { animation: none; }

@@ -14,25 +14,25 @@ An interactive 3D macroeconomic policy card game and AP Macroeconomics Unit 4 (M
 
 ```text
 .
-├── index.html                  # Project archive portal & launch page
 ├── 启动_EKON.command            # macOS local HTTP launcher
 ├── 启动_EKON.bat                # Windows local HTTP launcher
 ├── LICENSES.md                 # Third-party library & asset attributions
-├── game/                       # 3D web game (Vite + React + Three.js)
-│   ├── src/                    # Engine, cards, sequencer, audio, 3D scene & UI
-│   ├── public/assets/          # Card illustrations, 3D GLB models & audio assets
-│   ├── scripts/                # Asset preparation & verification scripts
-│   └── 战役模型与史料.md        # Campaign model & historical source notes
+├── 游戏设计/                    # Portal, 3D web game & design documents
+│   ├── index.html              # Project archive portal & launch page
+│   ├── game/                   # 3D web game (Vite + React + Three.js)
+│   │   ├── src/                # Engine, cards, sequencer, audio, 3D scene & UI
+│   │   ├── public/assets/      # Card illustrations, 3D GLB models & audio assets
+│   │   ├── scripts/            # Asset preparation & verification scripts
+│   │   └── 战役模型与史料.md    # Campaign model & historical source notes
+│   └── 游戏性设计/              # Rules, design specifications & V4.2 blueprint
 ├── 研究档案/                    # 4-nation economic history dossiers (AR/DE/CL/CH)
-├── 游戏性设计/                  # Rules, design specifications & V4.2 blueprint
-├── 选题分析.docx                # Country selection & topic analysis
 └── 【2026】AP Macroeconomics Unit 4 Project(3).pdf
 ```
 
 ## Local Development
 
 ```bash
-cd game
+cd 游戏设计/game
 npm install
 npm run dev
 ```
@@ -40,19 +40,19 @@ npm run dev
 ## Tests & Production Build
 
 ```bash
-cd game
+cd 游戏设计/game
 npm test
 npm run build
 ```
 
-The production static bundle is emitted to `game/dist/`. Once built, you can also launch the full portal and 3D game locally via `./启动_EKON.command` (macOS) or `启动_EKON.bat` (Windows).
+The production static bundle is emitted to `游戏设计/game/dist/`. Once built, you can also launch the full portal and 3D game locally via `./启动_EKON.command` (macOS) or `启动_EKON.bat` (Windows).
 
 ## Static Deployment (Render / Vercel / Cloudflare Pages)
 
-- **Root Directory**: `game`
+- **Root Directory**: `游戏设计/game`
 - **Build Command**: `npm install && npm run build`
 - **Publish Directory**: `dist`
 
 ## Licenses & Attribution
 
-Third-party asset and library attributions are documented in [`LICENSES.md`](./LICENSES.md), [`game/public/assets/audio/ATTRIBUTION.md`](./game/public/assets/audio/ATTRIBUTION.md), and [`game/public/assets/models/ATTRIBUTION.md`](./game/public/assets/models/ATTRIBUTION.md).
+Third-party asset and library attributions are documented in [`LICENSES.md`](./LICENSES.md), [`游戏设计/game/public/assets/audio/ATTRIBUTION.md`](./游戏设计/game/public/assets/audio/ATTRIBUTION.md), and [`游戏设计/game/public/assets/models/ATTRIBUTION.md`](./游戏设计/game/public/assets/models/ATTRIBUTION.md).

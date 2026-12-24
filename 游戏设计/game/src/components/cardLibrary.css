@@ -1,0 +1,78 @@
+/*
+ * Every card there is, in a drawer out of a card catalogue: three brass holders on its front, the list of the cards on the left,
+ * six tabbed dividers, and in front of them the sheet of the card that was taken out.
+ */
+.drawer-name > .print-ink { display: grid; place-items: center; font-size: calc(var(--u) * 3.3); font-weight: 900; line-height: 1; letter-spacing: 0.3em; text-indent: 0.3em; }
+:root:lang(en) .drawer-name > .print-ink { font-size: calc(var(--u) * 3.1); letter-spacing: 0.08em; text-indent: 0.08em; }
+.drawer-shut button { width: 100%; height: 100%; font-size: max(14px, calc(var(--u) * 2.6)); font-weight: 700; line-height: 1; letter-spacing: 0.08em; white-space: nowrap; color: var(--print-red); }
+.drawer-shut kbd { font-family: var(--typed); font-size: 0.84em; }
+.drawer-shut button:is(:hover, :focus-visible) { text-decoration: underline 0.09em; text-underline-offset: 0.26em; }
+
+.card-library { position: absolute; inset: 0; font-size: max(14.5px, calc(var(--u) * 2.05)); }
+.card-library .print { font-size: inherit; font-weight: 600; line-height: 1.5; }
+
+/* What is being looked for, typed on the card in the second holder */
+.library-find label { display: flex; align-items: center; gap: 0.5em; height: 100%; padding: 0 calc(var(--u) * 1.4); }
+.library-find svg { flex: none; width: 1.05em; height: 1.05em; stroke-width: 2.6; }
+.library-find input { flex: 1; min-width: 0; font-family: var(--typed); font-size: max(14px, calc(var(--u) * 2.3)); font-weight: 700; line-height: 1.2; color: #171b2c; background: none; outline: none; user-select: text; }
+.library-find input::placeholder { color: #56483a; opacity: 1; }
+.library-find input::-webkit-search-cancel-button { appearance: none; }
+.library-find label:focus-within { box-shadow: inset 0 calc(var(--u) * -0.4) 0 calc(var(--u) * -0.16) #a5231a; }
+
+/* The tabs of the dividers; the one that is open has been ringed */
+.library-tab { display: grid; place-items: center; padding-bottom: calc(var(--u) * 0.6); font-size: max(14px, calc(var(--u) * 2.4)); font-weight: 700; line-height: 1; white-space: nowrap; }
+.library-tab:lang(en) { font-size: max(13.5px, calc(var(--u) * 2.2)); }
+.library-tab:is(:hover, :focus-visible), .library-tab[aria-pressed='true'] { color: var(--print-red); }
+.library-tab:focus-visible > span { text-decoration: underline 0.09em; text-underline-offset: 0.25em; }
+.library-tab .red-ring { inset: -2% 13% 8%; width: 74%; height: 94%; }
+
+/* The list, one long sheet: a line for each card, its picture beside the name */
+.library-index { height: 100%; overflow: hidden auto; overscroll-behavior: contain; padding: calc(var(--u) * 1.6) calc(var(--u) * 1.6) calc(var(--u) * 4); mask-image: linear-gradient(#000 calc(100% - var(--u) * 5), transparent calc(100% - var(--u) * 1.4)); scrollbar-width: thin; scrollbar-color: #6b4a37 transparent; }
+.library-index button {
+  display: flex;
+  align-items: center;
+  gap: 0.65em;
+  width: 100%;
+  min-height: calc(var(--u) * 7);
+  padding: calc(var(--u) * 0.5) 0;
+  font-size: max(14px, calc(var(--u) * 2));
+  font-weight: 700;
+  line-height: 1.22;
+  text-align: left;
+  overflow-wrap: anywhere;
+  border-bottom: calc(var(--u) * 0.12) solid;
+}
+.library-index button > span { position: relative; }
+.library-index button:is(:hover, :focus-visible), .library-index button[aria-pressed='true'] { color: var(--print-red); }
+.library-index button:focus-visible > span { text-decoration: underline 0.08em; text-underline-offset: 0.2em; }
+/* The one that is out: a stroke of the pencil beside it */
+.library-index button[aria-pressed='true'] { box-shadow: inset calc(var(--u) * 0.5) 0 0 #a5231a; padding-left: calc(var(--u) * 1); }
+.library-index img { flex: none; width: calc(var(--u) * 6.8); height: calc(var(--u) * 5.6); object-fit: cover; filter: grayscale(0.4) brightness(1.5); }
+.library-index small { display: block; margin-top: 0.15em; font-size: 0.86em; font-weight: 600; color: var(--print-ink); }
+
+/* The sheet of the card */
+.library-page { position: absolute; inset: calc(var(--u) * 3.6) calc(var(--u) * 4) calc(var(--u) * 3.4); display: grid; grid-template-columns: calc(var(--u) * 43.4) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); gap: calc(var(--u) * 3.4); }
+.library-face { position: relative; display: grid; place-items: center; min-width: 0; min-height: 0; }
+.library-face > button { display: block; width: calc(var(--u) * 42.6); aspect-ratio: 2 / 3; padding: 0; cursor: zoom-in; }
+.library-face canvas { display: block; width: 100%; height: 100%; opacity: 0; filter: contrast(1.06) brightness(1.1); }
+.library-face[data-status='ready'] canvas { opacity: 1; transition: opacity 150ms linear; }
+.library-face > button:is(:hover, :focus-visible) canvas { outline: calc(var(--u) * 0.36) solid #a5231a; outline-offset: calc(var(--u) * 0.3); }
+.library-face > span { position: absolute; }
+.library-copy { display: flex; flex-direction: column; overflow-y: auto; overscroll-behavior: contain; padding-right: 0.4em; outline: none; user-select: text; scrollbar-width: thin; scrollbar-color: #8a6f57 transparent; }
+.library-copy p { hyphens: auto; }
+.library-kind { padding-bottom: 0.35em; font-size: 0.94em; line-height: 1.2; border-bottom: calc(var(--u) * 0.6) double; }
+.library-copy h2 { margin: 0.3em 0 0.12em; font-size: calc(var(--u) * 4.2); font-weight: 900; line-height: 1.18; }
+.library-copy:lang(en) h2 { font-size: calc(var(--u) * 3.6); }
+.library-cost { font-weight: 700; line-height: 1.35; color: var(--print-red); }
+.library-copy h3 { margin: 0.75em 0 0.15em; padding-top: 0.55em; font-size: 1.08em; font-weight: 900; line-height: 1.25; border-top: calc(var(--u) * 0.12) solid; }
+.library-concept { margin-top: 0.6em; padding-top: 0.5em; font-weight: 700; line-height: 1.35; color: var(--print-red); border-top: calc(var(--u) * 0.12) solid; }
+.library-count { display: flex; gap: 1.2em; margin-top: auto; padding-top: 0.6em; font-size: 0.9em; line-height: 1.3; }
+.library-none { position: absolute; inset: 0; display: grid; place-items: center; font-size: calc(var(--u) * 2.8); }
+
+/* Taken out of the drawer and held close */
+.held .library-close-up { z-index: 5; display: grid; place-items: center; pointer-events: auto; cursor: zoom-out; }
+.library-close-up::before { content: ''; position: absolute; inset: calc(var(--u) * -40); background: rgba(6, 2, 1, 0.86); }
+.library-close-up canvas { position: relative; height: calc(var(--u) * 95); aspect-ratio: 2 / 3; filter: drop-shadow(0 calc(var(--u) * 1.4) calc(var(--u) * 2.4) #000); animation: heldUp 180ms cubic-bezier(0.17, 0.8, 0.3, 1) both; }
+@keyframes heldUp { from { opacity: 0; transform: translateY(calc(var(--u) * 7)) scale(0.8) rotate(-2deg); } }
+
+[data-reduced-motion='true'] .card-library :is(button, canvas) { transition: none; animation: none; }

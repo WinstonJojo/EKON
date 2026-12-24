@@ -1,0 +1,639 @@
+{
+  "frames": {
+    "policy": {
+      "file": "./assets/frames/policy_blank.png",
+      "width": 512,
+      "height": 768,
+      "bytes": 467039,
+      "transparentWindowPixels": 111955,
+      "artBox": {
+        "x": 57,
+        "y": 143,
+        "w": 398,
+        "h": 291
+      },
+      "costBox": {
+        "x": 32,
+        "y": 54,
+        "w": 184,
+        "h": 62
+      },
+      "costSlots": [
+        {
+          "x": 34,
+          "y": 56,
+          "w": 82,
+          "h": 58
+        },
+        {
+          "x": 130,
+          "y": 56,
+          "w": 82,
+          "h": 58
+        }
+      ],
+      "sealCenter": {
+        "x": 428,
+        "y": 90,
+        "r": 74
+      },
+      "titleBox": {
+        "x": 32,
+        "y": 464,
+        "w": 448,
+        "h": 50
+      },
+      "bodyBox": {
+        "x": 54,
+        "y": 540,
+        "w": 404,
+        "h": 178
+      },
+      "leftStatBox": null,
+      "rightStatBox": null
+    },
+    "unit": {
+      "file": "./assets/frames/unit_blank.png",
+      "width": 512,
+      "height": 768,
+      "bytes": 524106,
+      "transparentWindowPixels": 106411,
+      "artBox": {
+        "x": 63,
+        "y": 134,
+        "w": 387,
+        "h": 289
+      },
+      "costBox": {
+        "x": 60,
+        "y": 44,
+        "w": 136,
+        "h": 48
+      },
+      "costSlots": [
+        {
+          "x": 64,
+          "y": 46,
+          "w": 56,
+          "h": 44
+        },
+        {
+          "x": 136,
+          "y": 46,
+          "w": 56,
+          "h": 44
+        }
+      ],
+      "sealCenter": {
+        "x": 414,
+        "y": 100,
+        "r": 72
+      },
+      "titleBox": {
+        "x": 58,
+        "y": 460,
+        "w": 396,
+        "h": 46
+      },
+      "bodyBox": {
+        "x": 70,
+        "y": 536,
+        "w": 372,
+        "h": 112
+      },
+      "leftStatBox": {
+        "x": 40,
+        "y": 660,
+        "w": 68,
+        "h": 68
+      },
+      "rightStatBox": {
+        "x": 412,
+        "y": 652,
+        "w": 68,
+        "h": 76
+      }
+    },
+    "regime": {
+      "file": "./assets/frames/regime_blank.png",
+      "width": 512,
+      "height": 768,
+      "bytes": 557914,
+      "transparentWindowPixels": 105802,
+      "artBox": {
+        "x": 67,
+        "y": 152,
+        "w": 378,
+        "h": 301
+      },
+      "costBox": {
+        "x": 78,
+        "y": 76,
+        "w": 212,
+        "h": 40
+      },
+      "costSlots": [
+        {
+          "x": 80,
+          "y": 78,
+          "w": 98,
+          "h": 36
+        },
+        {
+          "x": 192,
+          "y": 78,
+          "w": 96,
+          "h": 36
+        }
+      ],
+      "sealCenter": {
+        "x": 402,
+        "y": 114,
+        "r": 72
+      },
+      "titleBox": {
+        "x": 96,
+        "y": 454,
+        "w": 320,
+        "h": 48
+      },
+      "bodyBox": {
+        "x": 72,
+        "y": 540,
+        "w": 368,
+        "h": 152
+      },
+      "leftStatBox": null,
+      "rightStatBox": null
+    },
+    "enemy_unit": {
+      "file": "./assets/frames/enemy_unit_blank.png",
+      "width": 512,
+      "height": 768,
+      "bytes": 442907,
+      "transparentWindowPixels": 106411,
+      "artBox": {
+        "x": 63,
+        "y": 134,
+        "w": 387,
+        "h": 289
+      },
+      "costBox": {
+        "x": 60,
+        "y": 44,
+        "w": 136,
+        "h": 48
+      },
+      "costSlots": [
+        {
+          "x": 64,
+          "y": 46,
+          "w": 56,
+          "h": 44
+        },
+        {
+          "x": 136,
+          "y": 46,
+          "w": 56,
+          "h": 44
+        }
+      ],
+      "sealCenter": {
+        "x": 414,
+        "y": 100,
+        "r": 72
+      },
+      "titleBox": {
+        "x": 58,
+        "y": 460,
+        "w": 396,
+        "h": 46
+      },
+      "bodyBox": {
+        "x": 70,
+        "y": 536,
+        "w": 372,
+        "h": 112
+      },
+      "leftStatBox": {
+        "x": 40,
+        "y": 660,
+        "w": 68,
+        "h": 68
+      },
+      "rightStatBox": {
+        "x": 412,
+        "y": 652,
+        "w": 68,
+        "h": 76
+      }
+    },
+    "enemy_crisis": {
+      "file": "./assets/frames/enemy_crisis_blank.png",
+      "width": 512,
+      "height": 768,
+      "bytes": 407432,
+      "transparentWindowPixels": 111955,
+      "artBox": {
+        "x": 57,
+        "y": 143,
+        "w": 398,
+        "h": 291
+      },
+      "costBox": {
+        "x": 32,
+        "y": 54,
+        "w": 184,
+        "h": 62
+      },
+      "costSlots": [
+        {
+          "x": 34,
+          "y": 56,
+          "w": 82,
+          "h": 58
+        },
+        {
+          "x": 130,
+          "y": 56,
+          "w": 82,
+          "h": 58
+        }
+      ],
+      "sealCenter": {
+        "x": 428,
+        "y": 90,
+        "r": 74
+      },
+      "titleBox": {
+        "x": 32,
+        "y": 464,
+        "w": 448,
+        "h": 50
+      },
+      "bodyBox": {
+        "x": 54,
+        "y": 540,
+        "w": 404,
+        "h": 178
+      },
+      "leftStatBox": null,
+      "rightStatBox": null
+    },
+    "curse": {
+      "file": "./assets/frames/curse_blank.png",
+      "width": 512,
+      "height": 768,
+      "bytes": 250165,
+      "transparentWindowPixels": 111955,
+      "artBox": {
+        "x": 57,
+        "y": 143,
+        "w": 398,
+        "h": 291
+      },
+      "costBox": {
+        "x": 32,
+        "y": 54,
+        "w": 184,
+        "h": 62
+      },
+      "costSlots": [
+        {
+          "x": 34,
+          "y": 56,
+          "w": 82,
+          "h": 58
+        },
+        {
+          "x": 130,
+          "y": 56,
+          "w": 82,
+          "h": 58
+        }
+      ],
+      "sealCenter": {
+        "x": 428,
+        "y": 90,
+        "r": 74
+      },
+      "titleBox": {
+        "x": 32,
+        "y": 464,
+        "w": 448,
+        "h": 50
+      },
+      "bodyBox": {
+        "x": 54,
+        "y": 540,
+        "w": 404,
+        "h": 178
+      },
+      "leftStatBox": null,
+      "rightStatBox": null
+    }
+  },
+  "art": {
+    "art_ar1_indep_charter_draft": {
+      "file": "./assets/art/art_ar1_indep_charter_draft.webp",
+      "width": 512,
+      "height": 384,
+      "bytes": 35970,
+      "kind": "card_art"
+    },
+    "art_ar1_price_commission": {
+      "file": "./assets/art/art_ar1_price_commission.webp",
+      "width": 512,
+      "height": 384,
+      "bytes": 33760,
+      "kind": "card_art"
+    },
+    "art_ar1_rodrigazo_adjust": {
+      "file": "./assets/art/art_ar1_rodrigazo_adjust.webp",
+      "width": 512,
+      "height": 384,
+      "bytes": 26322,
+      "kind": "card_art"
+    },
+    "art_ar2_corralito_gate": {
+      "file": "./assets/art/art_ar2_corralito_gate.webp",
+      "width": 512,
+      "height": 384,
+      "bytes": 47714,
+      "kind": "card_art"
+    },
+    "art_curse_black_fx": {
+      "file": "./assets/art/art_curse_black_fx.webp",
+      "width": 512,
+      "height": 384,
+      "bytes": 27706,
+      "kind": "card_art"
+    },
+    "art_curse_patacon": {
+      "file": "./assets/art/art_curse_patacon.webp",
+      "width": 512,
+      "height": 384,
+      "bytes": 49590,
+      "kind": "card_art"
+    },
+    "art_em_capital_strike": {
+      "file": "./assets/art/art_em_capital_strike.webp",
+      "width": 512,
+      "height": 384,
+      "bytes": 42880,
+      "kind": "card_art"
+    },
+    "art_em_contagion_core": {
+      "file": "./assets/art/art_em_contagion_core.webp",
+      "width": 512,
+      "height": 384,
+      "bytes": 46150,
+      "kind": "card_art"
+    },
+    "art_em_credit_crunch": {
+      "file": "./assets/art/art_em_credit_crunch.webp",
+      "width": 512,
+      "height": 384,
+      "bytes": 34200,
+      "kind": "card_art"
+    },
+    "art_em_credit_downgrade": {
+      "file": "./assets/art/art_em_credit_downgrade.webp",
+      "width": 512,
+      "height": 384,
+      "bytes": 38356,
+      "kind": "card_art"
+    },
+    "art_em_debt_spiral_core": {
+      "file": "./assets/art/art_em_debt_spiral_core.webp",
+      "width": 512,
+      "height": 384,
+      "bytes": 29228,
+      "kind": "card_art"
+    },
+    "art_em_fiscal_deficit": {
+      "file": "./assets/art/art_em_fiscal_deficit.webp",
+      "width": 512,
+      "height": 384,
+      "bytes": 36186,
+      "kind": "card_art"
+    },
+    "art_em_flight_wave": {
+      "file": "./assets/art/art_em_flight_wave.webp",
+      "width": 512,
+      "height": 384,
+      "bytes": 46240,
+      "kind": "card_art"
+    },
+    "art_em_margin_call": {
+      "file": "./assets/art/art_em_margin_call.webp",
+      "width": 512,
+      "height": 384,
+      "bytes": 41362,
+      "kind": "card_art"
+    },
+    "art_em_panic_rumor": {
+      "file": "./assets/art/art_em_panic_rumor.webp",
+      "width": 512,
+      "height": 384,
+      "bytes": 52894,
+      "kind": "card_art"
+    },
+    "art_em_panic_selloff": {
+      "file": "./assets/art/art_em_panic_selloff.webp",
+      "width": 512,
+      "height": 384,
+      "bytes": 50308,
+      "kind": "card_art"
+    },
+    "art_em_parallel_dollar": {
+      "file": "./assets/art/art_em_parallel_dollar.webp",
+      "width": 512,
+      "height": 384,
+      "bytes": 36786,
+      "kind": "card_art"
+    },
+    "art_em_policy_gridlock": {
+      "file": "./assets/art/art_em_policy_gridlock.webp",
+      "width": 512,
+      "height": 384,
+      "bytes": 34114,
+      "kind": "card_art"
+    },
+    "art_em_regime_dollar_squeeze": {
+      "file": "./assets/art/art_em_regime_dollar_squeeze.webp",
+      "width": 512,
+      "height": 384,
+      "bytes": 33294,
+      "kind": "card_art"
+    },
+    "art_em_regime_stagflation": {
+      "file": "./assets/art/art_em_regime_stagflation.webp",
+      "width": 512,
+      "height": 384,
+      "bytes": 31930,
+      "kind": "card_art"
+    },
+    "art_em_rogue_scrip": {
+      "file": "./assets/art/art_em_rogue_scrip.webp",
+      "width": 512,
+      "height": 384,
+      "bytes": 45214,
+      "kind": "card_art"
+    },
+    "art_em_shadow_mint": {
+      "file": "./assets/art/art_em_shadow_mint.webp",
+      "width": 512,
+      "height": 384,
+      "bytes": 44952,
+      "kind": "card_art"
+    },
+    "art_em_sovereign_debt": {
+      "file": "./assets/art/art_em_sovereign_debt.webp",
+      "width": 512,
+      "height": 384,
+      "bytes": 35044,
+      "kind": "card_art"
+    },
+    "art_em_speculative_attack": {
+      "file": "./assets/art/art_em_speculative_attack.webp",
+      "width": 512,
+      "height": 384,
+      "bytes": 33324,
+      "kind": "card_art"
+    },
+    "art_em_supply_bottleneck": {
+      "file": "./assets/art/art_em_supply_bottleneck.webp",
+      "width": 512,
+      "height": 384,
+      "bytes": 39828,
+      "kind": "card_art"
+    },
+    "art_em_vulture_fund": {
+      "file": "./assets/art/art_em_vulture_fund.webp",
+      "width": 512,
+      "height": 384,
+      "bytes": 34054,
+      "kind": "card_art"
+    },
+    "art_em_wage_price_spiral": {
+      "file": "./assets/art/art_em_wage_price_spiral.webp",
+      "width": 512,
+      "height": 384,
+      "bytes": 49508,
+      "kind": "card_art"
+    },
+    "art_gl_capital_control": {
+      "file": "./assets/art/art_gl_capital_control.webp",
+      "width": 512,
+      "height": 384,
+      "bytes": 35620,
+      "kind": "card_art"
+    },
+    "art_gl_clearing_house": {
+      "file": "./assets/art/art_gl_clearing_house.webp",
+      "width": 512,
+      "height": 384,
+      "bytes": 51984,
+      "kind": "card_art"
+    },
+    "art_gl_debt_restructure": {
+      "file": "./assets/art/art_gl_debt_restructure.webp",
+      "width": 512,
+      "height": 384,
+      "bytes": 35820,
+      "kind": "card_art"
+    },
+    "art_gl_ela_window": {
+      "file": "./assets/art/art_gl_ela_window.webp",
+      "width": 512,
+      "height": 384,
+      "bytes": 36110,
+      "kind": "card_art"
+    },
+    "art_gl_emergency_decree": {
+      "file": "./assets/art/art_gl_emergency_decree.webp",
+      "width": 512,
+      "height": 384,
+      "bytes": 28936,
+      "kind": "card_art"
+    },
+    "art_gl_forward_guidance": {
+      "file": "./assets/art/art_gl_forward_guidance.webp",
+      "width": 512,
+      "height": 384,
+      "bytes": 30294,
+      "kind": "card_art"
+    },
+    "art_gl_policy_committee": {
+      "file": "./assets/art/art_gl_policy_committee.webp",
+      "width": 512,
+      "height": 384,
+      "bytes": 27560,
+      "kind": "card_art"
+    },
+    "art_gl_reserve_release": {
+      "file": "./assets/art/art_gl_reserve_release.webp",
+      "width": 512,
+      "height": 384,
+      "bytes": 35624,
+      "kind": "card_art"
+    },
+    "art_gl_tax_bureau": {
+      "file": "./assets/art/art_gl_tax_bureau.webp",
+      "width": 512,
+      "height": 384,
+      "bytes": 48934,
+      "kind": "card_art"
+    },
+    "art_gl_zero_deficit_anchor": {
+      "file": "./assets/art/art_gl_zero_deficit_anchor.webp",
+      "width": 512,
+      "height": 384,
+      "bytes": 27046,
+      "kind": "card_art"
+    },
+    "art_intl_chile_copper_fund": {
+      "file": "./assets/art/art_intl_chile_copper_fund.webp",
+      "width": 512,
+      "height": 384,
+      "bytes": 38746,
+      "kind": "card_art"
+    },
+    "art_intl_germany_dm_reform": {
+      "file": "./assets/art/art_intl_germany_dm_reform.webp",
+      "width": 512,
+      "height": 384,
+      "bytes": 54080,
+      "kind": "card_art"
+    },
+    "art_intl_germany_kfw": {
+      "file": "./assets/art/art_intl_germany_kfw.webp",
+      "width": 512,
+      "height": 384,
+      "bytes": 38106,
+      "kind": "card_art"
+    },
+    "art_intl_germany_rentenmark": {
+      "file": "./assets/art/art_intl_germany_rentenmark.webp",
+      "width": 512,
+      "height": 384,
+      "bytes": 36614,
+      "kind": "card_art"
+    },
+    "art_intl_swiss_ela": {
+      "file": "./assets/art/art_intl_swiss_ela.webp",
+      "width": 512,
+      "height": 384,
+      "bytes": 54030,
+      "kind": "card_art"
+    },
+    "art_intl_swiss_swap_line": {
+      "file": "./assets/art/art_intl_swiss_swap_line.webp",
+      "width": 512,
+      "height": 384,
+      "bytes": 30424,
+      "kind": "card_art"
+    }
+  }
+}
